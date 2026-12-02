@@ -2,7 +2,32 @@
 <html>
   <head>
     <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
     <title>Kolam</title>
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+
+      a-scene,
+      canvas.a-canvas {
+        touch-action: none;
+      }
+    </style>
 
     <script
       crossorigin="anonymous"
@@ -31,7 +56,7 @@
   <body>
     <!-- We must add the tap-place component to the scene so it has an effect -->
     <a-scene
-      tap-place
+      tap-place="targetScale: 7 7 7"
       landing-page
       xrextras-loading
       xrextras-runtime-error
@@ -44,11 +69,7 @@
         <a-asset-item id="treeModel" src="tree.glb"></a-asset-item>
       </a-assets>
 
-      <a-camera
-        id="camera"
-        position="0 8 0"
-      >
-      </a-camera>
+      <a-camera id="camera" position="0 8 0"></a-camera>
 
       <a-entity
         light="
@@ -70,9 +91,10 @@
 
       <a-light type="ambient" intensity="0.5"></a-light>
 
-      <!-- Shadow-receiving ground plane -->
+      <!-- Ground plane for shadow reception and fallback raycasting -->
       <a-box
         id="ground"
+        class="cantap"
         scale="1000 2 1000"
         position="0 -1 0"
         material="shader: shadow; transparent: true; opacity: 0.4"
